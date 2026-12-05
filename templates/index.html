@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Help Desk de TI</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+
+<body>
+
+    <!-- Cabeçalho -->
+    <header class="cabecalho">
+        <h1>Help Desk de TI</h1>
+    </header>
+
+    <main>
+
+        <!-- Registro de chamados -->
+        <section class="registro">
+            <h2>Registrar chamado</h2>
+            <form action="/registrar" method="POST">
+                <textarea name="descricao" rows="4" placeholder="Descreva o problema ou solicitação" required></textarea>
+                <button type="submit">Registrar chamado</button>
+            </form>
+        </section>
+
+        <!-- Atendimento de chamados -->
+        <section class="atendimento">
+            <h2>Atendimento</h2>
+
+            <!-- Chamado que está sendo atendido -->
+            <div class="atual">
+                {% if chamado_atendido %}
+                    <p class="rotulo">Em atendimento</p>
+                    <p class="atual-texto">{{ chamado_atendido.descricao }}</p>
+                {% else %}
+                    <p class="vazia">Nenhum chamado em atendimento.</p>
+                {% endif %}
+            </div>
+
+            <form action="/atender" method="POST">
+                <button type="submit">Atender próximo chamado</button>
+            </form>
+        </section>
+
+        <!-- Filas de atendimento  -->
+        <section class="filas">
+
+            <div class="fila alta">
+                <h2>ALTA</h2>
+                {% for chamado in fila_alta %}
+                    <div class="chamado">
+                        <p>{{ chamado.descricao }}</p>
+                    </div>
+                {% else %}
+                    <p class="vazia">Nenhum chamado.</p>
+                {% endfor %}
+            </div>
+
+            <div class="fila media">
+                <h2>MÉDIA</h2>
+                {% for chamado in fila_media %}
+                    <div class="chamado">
+                        <p>{{ chamado.descricao }}</p>
+                    </div>
+                {% else %}
+                    <p class="vazia">Nenhum chamado.</p>
+                {% endfor %}
+            </div>
+
+            <div class="fila baixa">
+                <h2>BAIXA</h2>
+                {% for chamado in fila_baixa %}
+                    <div class="chamado">
+                        <p>{{ chamado.descricao }}</p>
+                    </div>
+                {% else %}
+                    <p class="vazia">Nenhum chamado.</p>
+                {% endfor %}
+            </div>
+
+        </section>
+
+    </main>
+</body>
+
+</html>
