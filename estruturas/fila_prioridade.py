@@ -1,11 +1,14 @@
+# Importa a fila encadeada (FIFO), usada para montar cada nível de prioridade. 
 from estruturas.fila import Fila
 
+# Fila de prioridade: três filas (alta, média e baixa), atendidas nessa ordem. 
 class FilaDePrioridade:
     def __init__(self):
         self.fila_alta = Fila()
         self.fila_media = Fila()
         self.fila_baixa = Fila()
 
+    # Insere o chamado na fila correspondente à sua prioridade.
     def enfileirar(self, chamado, prioridade):
         prioridade = prioridade.upper()
 
@@ -21,6 +24,7 @@ class FilaDePrioridade:
         else:
             raise ValueError("Prioridade inválida.")
 
+    # Remove e retorna o próximo chamado: primeiro da fila alta, depois média, depois baixa. 
     def desenfileirar(self):
         if not self.fila_alta.esta_vazia():
             return self.fila_alta.desenfileirar()

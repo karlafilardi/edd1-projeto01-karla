@@ -1,6 +1,10 @@
+# Importa a biblioteca ollama, que permite ao Python se comunicar com o Ollama.
 import ollama
 
+# Recebe a descrição do chamado, envia ao modelo de IA (Phi-3) por meio do Ollama e retorna a prioridade: "ALTA", "MÉDIA" ou 
+# "BAIXA".
 def classificar_chamado(descricao):
+    # Monta o prompt enviado ao modelo.
     prompt = f"""
     Você classifica chamados de suporte de TI de uma instituição de ensino
     em três níveis de prioridade.
@@ -31,14 +35,17 @@ def classificar_chamado(descricao):
     Chamado: {descricao}
     Prioridade:"""
 
+# Envia o prompt ao modelo phi3.
     resposta = ollama.generate(
         model="phi3:latest",
         prompt=prompt,
         options={"num_predict": 10, "temperature": 0}
     )
 
+# Pega o texto da resposta e converte para maiúsculas
     texto = resposta.response.upper()
 
+# Identifica a prioridade no texto devolvido pelo modelo. 
     if "ALTA" in texto:
         prioridade = "ALTA"
     elif "MÉDIA" in texto or "MEDIA" in texto:
